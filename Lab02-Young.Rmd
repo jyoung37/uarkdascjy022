@@ -1,0 +1,309 @@
+# Problem 1
+
+## Part a
+
+```{r}
+library(ggplot2)
+
+A <- matrix(c(3, 2, -4, 3), 2, 2)
+y <- matrix(c(2, -3), 2, 1)
+b <- matrix(c(18, -5), 2, 1)
+
+print(A)
+print(y)
+print(b)
+
+outcome <- A %*% y
+
+print('A times y equals')
+print(outcome)
+
+all.equal(outcome, b)
+```
+Yes, y is a solution to the equation Ax = b. When you multiply the 2 matrices you get the matrix b as an outcome. The all.equal() function gives the output "TRUE" because it is a Boolean function that checks if two inputs are equal, meaning it either returns "TRUE" or "FALSE". In this case, the Boolean output is true because the 2 inputs are exactly equal.
+
+
+## Part b
+
+```{r}
+
+A <- matrix(c(1, 3, 3, 3, -1, -4, -2, 4, 1), 3, 3)
+
+y <- matrix(c(3, -2, 1), 3, 1)
+
+b <- matrix(c(-1, 2, -3), 3, 1)
+
+outcome <- A %*% y
+print("A times y equals")
+print(outcome)
+
+all.equal(outcome, b)
+```
+No, y is not a solution to the equation Ax = b. This time around the all.equal() function returned a statement that says "Mean relative difference: 1". I was not familiar with mean relative difference so I familiarized myself and I still am not sure why it gave me this value. I will continue to familiarize myself.
+
+
+
+# Problem 2
+
+```{r}
+
+x <- matrix(c(2, 1, 4, -2), 2, 2)
+
+y <- matrix(c(4, -1), 2, 1)
+
+augmented <- matrix(c(1, 2, -2, 4, -1, 4),2 ,3)
+augmented
+
+solve(x, y)
+```
+The solution to x is 0.5 or 1/2 and the solution to y is 0.75. I simply used the solve function to solve this problem but I also worked it out on paper, I will explain to you how.
+
+
+This was the start to my augmented matrix, which I eventually flipped for easier layout.
+$$\mathbf{A} = \begin{pmatrix}2 & 4 & 4 \\ 1 & -2 & -1\end{pmatrix}$$
+
+
+This is technically what I started with.
+$$\mathbf{A} = \begin{pmatrix}1 & -2 & -1 \\ 2 & 4 & 4\end{pmatrix}$$
+I performed 3 operations on this matrix and I ended up with this Matrix as my solution:
+$$\mathbf{A} = \begin{pmatrix}1 & 0 & 1/2 \\ 0 & 1 & 3/4\end{pmatrix}$$
+
+
+## Part b
+
+```{r}
+
+x <- matrix(c(2, -3, 1, -2, 5, -3, 4, -1, -2), 3, 3)
+
+y <- matrix(c(4, 13, -3), 3, 1)
+
+solve(x,y)
+```
+My starting augmented matrix looked like this:
+$$\mathbf{A} = \begin{pmatrix}2 & -2 & 4 & 4 \\ -3 & 5 & -1 & 13 \\ 1 & -3 & -2 & -3\end{pmatrix}$$
+
+## Part c
+
+```{r}
+x <- matrix(c(4, -1, 2, 1, -3, 1), 3, 2)
+y <- matrix(c(-4, 3, 5), 3, 1)
+
+x
+y
+```
+This system of equations is inconsistent. There are more equations than missing variables meaning one of the equations is redundant or contradicts the other equations.
+
+## Part d
+
+```{r}
+x <- matrix(c(-4, 2, 4, 2, 2, -5), 2, 3)
+y <- matrix(c(3, -8), 2, 1)
+
+x
+y
+
+
+```
+This system of equations is also inconsistent. There are 3 unknown variables and only 2 equations meaning one of the variables could have multiple solutions.
+
+
+
+# Problem 3
+
+$$
+\begin{alignat*}{3}4x_1 &+& 2x_2 &-& 4x_3 = -2 \\ -3x_1 &+& 13x_2 &+& 2x_3 = 3\end{alignat*}
+$$
+
+# Problem 4
+
+## Part a
+```{r}
+library(ggplot2)
+
+x <- seq(-10, 10)
+
+
+ggplot(data, mapping = aes(x = x)) + geom_line(y = x - 2) + geom_line(y = -x + 0.5) +
+  xlim(-10, 10) +
+  ylim(-10, 10)
+
+```
+Yes, these 2 equations are consistent AND unique, meaning they intersect only at one point.
+
+## Part b
+```{r}
+
+x <- seq(-10, 10)
+
+ggplot(data, mapping = aes(x = x)) + 
+  geom_line(y = x - 2) + 
+  geom_line(y = -x + 0.5) +
+  geom_line(y = -3 * x + 3) +
+  xlim(-10, 10) +
+  ylim(-10, 10)
+
+
+```
+These equations are also consistent AND unique. If all 3 of these lines did not meet in exactly the same spot then it would not be unique.
+
+
+## Part c
+```{r}
+
+x <- seq(-10, 10)
+
+ggplot(data, mapping = aes(x = x)) + 
+  geom_line(y = x - 2) + 
+  geom_line(y = -x + 0.5) +
+  geom_line(y = -3 * x + 6) +
+  xlim(-10, 10) +
+  ylim(-10, 10)
+
+
+
+
+```
+Although these equations are not unique, they are still consistent. The only way it would not be consistent is if they never touched at any time.
+
+
+# Problem 5
+```{r}
+
+x <- seq(-10, 10)
+
+
+A <- matrix(c(3, -2, 3, 1, -2, 4, 2, 6, 3, 1, 7, 8, 2, -1, 4, 3), nrow = 4, ncol = 4)
+print(A)
+
+#First round of operations
+A[1,] <- A[1,] / 3
+A[2,] <- A[2,] + 2 * A[1,]
+A[3,] <- A[3,] - 3 * A[1,]
+A[4,] <- A[4,] - A[1,]
+print(A)
+
+#Second round of operations
+A[2,] <- A[2,] * 3/8
+A[1,] <- A[1,] + 2/3 * A[2,]
+A[3,] <- A[3,] - 4 * A[2,]
+A[4,] <- A[4,] - 20/3 * A[2,]
+print(A)
+
+#Third round of Operations
+A[3,] <- A[3,] * -2
+A[1,] <- A[1,] -1.75 * A[3,]
+A[2,] <- A[2,] -1.125 * A[3,]
+A[4,] <- A[4,] + 0.5 * A[3,]
+print(A)
+
+#Last Operation
+A[4,4] <- 0
+print(A)
+
+```
+Yes, this system of equations is consistent across all variables. The solution is also unique, I know this because I am able to successfully put the system into row echelon form with the correct pivots.
+
+```{r}
+A <- matrix(c(2, 3, 2, 5, 4, -2, -2, -2, -1, 4, 3, 3, 8, 3, 4, 5, 4, -2, 6, 3), ncol = 5, nrow = 4)
+
+#First round of operations
+A[1,] <- A[1,] * 1/2
+A[2,] <- A[2,] * 1/3 - A[1,]
+A[3,] <- A[3,] * 1/2 - A[1,]
+A[4,] <- A[4,] * 1/5 - A[1,]
+print(A)
+
+#Second round of operations
+A[2,] <- A[2,] * (-3/8)
+A[4,] <- A[4,] * 5
+A[1,] <- A[1,] - 2 * A[2,]
+A[3,] <- A[3,] + 3 * A[2,]
+print(A)
+
+#Third round of operations
+A[4,] <- A[4,] + 12 * A[2,]
+A[3,] <- A[3,] * -16
+A[1,] <- A[1,] - .875 * A[3,]
+A[2,] <- A[2,] + .6875 * A[3,]
+print(A)
+
+#Fourth round of operations
+A[4,] <- A[4,] / -62
+A[1,] <- A[1,] - 21 * A[4,]
+A[2,] <- A[2,] + 14 * A[4,]
+A[3,] <- A[3,] + 22 * A[4,]
+print(A)
+
+
+
+
+
+
+
+
+
+```
+No, the system is not consistent. Therefore, it is also not unique.
+
+
+#Problem 6
+
+##Part a
+```{r}
+library(microbenchmark)
+
+set.seed(1)
+N <- 10
+A <- B <- C <- matrix(rnorm(N^2), N, N)
+x <- rnorm(N)
+
+microbenchmark(
+  ((A %*% B) %*% C) * x,
+  A %*% (B %*% (C * x)),
+  times = 1000
+)
+
+
+
+
+```
+It seems that the two equations had very similar computation times when running them in R. There is not much variation in the measures of central tendency, but the second equation had a much higher maximum runtime.
+
+##Part b
+```{r}
+set.seed(1)
+N <- 100
+A <- B <- C <- matrix(rnorm(N^2), N, N)
+x <- rnorm(N)
+
+microbenchmark(
+  ((A %*% B) %*% C) * x,
+  A %*% (B %*% (C * x)),
+  times = 1000
+)
+
+```
+Setting N to 100 increases the runtime of the equation exponentially.Again, though, we do not see much variation between the runtimes of the two given equations.
+
+
+##Part c
+```{r}
+set.seed(1)
+N <- 100
+A <- B <- C <- matrix(rnorm(N^2), N, N)
+x <- rnorm(N)
+
+all.equal(((A %*% B) %*% C) * x,
+  A %*% (B %*% (C * x)))
+
+
+
+```
+
+No, the two different methods are not equal.
+
+
+
+
+
+

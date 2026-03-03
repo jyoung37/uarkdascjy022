@@ -1,0 +1,107 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+#Jack Young lab 9
+
+```{r}
+library(numDeriv)
+```
+
+#Problem 1
+
+## Part a)
+
+From the original function, $f(x,y) = 3x^2 + 2y^2$, I know that the partial derivatives of x and y are $(6x, 4y)$. From this we can solve the system $(f_x, f_y) = (0, 0)$ which we can simplify down to $f_x = 0 , f_y = 0$. It also gives us the matrix 
+$\begin{pmatrix}6 & 0 \\ 0 & 4\end{pmatrix}$. Since the eigenvalues and second partial derivatives of this matrix are positive, we know that the point (0, 0) is a local minimum.
+
+## Part b)
+```{r}
+f <- function(x, y){
+  (10 - (3 * (x^2)) + (x * y) - (1/3 * (y^2)))
+}
+
+fx <- function(x, y) {
+  (-6 * x) + y
+}
+
+fy <- function(x, y) {
+  x - (2/3 * y)
+}
+
+A <- matrix(c(-6, 1, 1, -2/3),2 ,2)
+b <- c(0, 0)
+point <- solve(A, b)
+A
+point
+eigen(A)$values
+```
+
+The original function $f(x, y) = 10 - 3x^2 + xy - 1/3y^2$ gives us the partial derivatives:
+$$f_x = -6x + y$$
+$$y_y = x - 2/3y$$
+We can take these partial derivatives and create the matrix A:
+$$A = \begin{pmatrix}-6 & 1 \\ 1 & -2/3\end{pmatrix}$$
+This matrix gives us the critical point (0, 0) and eigenvalues -0.49 and -6.18. This tells us that the point (0, 0) is a local maximum.
+
+
+## Part c)
+```{r}
+f2 <- function(x, y) {
+  (2 * (x^2)) - (y^2)
+}
+
+fx2 <- function(x, y) {
+  (4 * x) + (0 * y)
+}
+
+fy2 <- function(x, y) {
+  (0 * x) - (2 * y)
+}
+
+A2 <- matrix(c(4, 0, 0, -2), 2, 2)
+eigen(A2)$values
+```
+
+From the original function $2x^2 - y^2$, we get the partial derivatives:
+$$f_x = 4x$$
+$$f_y = -2y$$
+From these partial derivatives we know that there is only one critical point at (0, 0) and from the matrix A:
+$$A = \begin{pmatrix}4 & 0 \\ 0 & -2\end{pmatrix}$$
+We get 2 eigenvalues, one that is positive and one that is negative. This tells us that our critical point, (0, 0), is a saddle point on the contour plot.
+
+
+
+## Part d)
+```{r}
+e_value <- exp(1)
+
+f3 <- function(x, y) {
+  (e_value^((-1 * x)^2) - (y ^ 2))
+}
+
+fx3 <- function(x, y) {
+  (-2 * x) * e_value^((-1 * x)^2 - y ^ 2)
+}
+
+fy3 <- function(x, y) {
+  (-2 * y) * (e_value^((-1 * x)^2 - y ^ 2))
+}
+
+
+```
+
+From the original function:
+$$f(x, y) = e^{-x^2 - y^2}$$
+we get the partial derivatives:
+$$f_x = -2x e^{-x^2-y^2}$$
+$$f_y = -2ye^{-x^2-y^2}$$
+These give us the eigen value -2 and a critical point at (0, 0). This means that we have a local maxima at the point (0, 0)
+
+
+
+
+
+
+

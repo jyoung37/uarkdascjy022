@@ -1,0 +1,13 @@
+#Jack Young Lab 10
+
+#Problem 1
+
+##Part a)
+The partial derivatives for this function are:
+$$f_x = 2x$$
+$$f_y = -4y$$
+
+
+
+
+

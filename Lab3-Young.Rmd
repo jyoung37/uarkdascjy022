@@ -1,0 +1,444 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+  
+---
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(error=TRUE)
+```
+#Question 1
+
+##Part a
+```{r}
+library(ggplot2)
+
+A <- matrix(c(2, 0, 0, 2), 2, 2)
+x <- matrix(c(1, 1), 2, 1)
+
+Ax <- A %*% x
+
+df1 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 1,
+  yend = 1
+)
+
+df2 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 2,
+  yend = 2
+)
+
+ggplot(df1) + geom_segment(aes(x, y, xend = xend, yend = yend))
+
+ggplot(df2) + geom_segment(aes(x = x, y = y, xend = xend, yend = yend))
+
+```
+
+Before transforming the first vector in Ax the vector and Matrix looked liket this
+$$\mathbf{A} = \begin{pmatrix}2 & 0 \\ 0 & 2\end{pmatrix}\mathbf{x} = \begin{pmatrix}1 \\ 1\end{pmatrix}$$
+
+After transforming the first vector into Ax it looked like this:
+$$\mathbf{Ax} = \begin{pmatrix}2 \\ 2 \end{pmatrix} $$
+Effectively doubling the vector. All this does to the graph is double the ending x and y, making the endpoint (2,2) instead of the original (1,1)
+
+
+##Part b
+```{r}
+A1 = matrix(c(0, -1, 1, 0), 2, 2)
+x1 = matrix(c(5, 3), 2, 1)
+
+Ax1 = A1 %*% x1
+
+df3 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 5,
+  yend = 3)
+
+df4 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 3,
+  yend = -5
+)
+
+ggplot(df3) + 
+  geom_segment(aes(x, y, xend = xend, yend = yend))
+
+ggplot(df4) +
+  geom_segment(aes(x = x, y = y, xend = xend, yend = yend))
+```
+
+Before transforming the vector, the matrix and vector looked like this:
+$$\mathbf{A} = \begin{pmatrix}0 & 1 \\ -1 & 0\end{pmatrix}\mathbf{x} = \begin{pmatrix}5 \\ 3\end{pmatrix}$$
+
+After transforming the two, we get this:
+$$\mathbf{Ax} = \begin{pmatrix}3 \\ -5\end{pmatrix}$$
+
+The transformation to this vector caused the endpoint to be the point (3, 5) instead of the original vector (5, 3). This causes the slope of the graph to change from positive to negative and for it to have a slope of -5/3.
+
+#Problem 2
+
+##Part a
+```{r}
+df5 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 3,
+  yend = 1
+)
+
+df6 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = -3,
+  yend = -1
+)
+
+ggplot() +
+  geom_segment(data = df5, aes(x = x, y = y, xend = xend, yend = yend)) +
+  geom_segment(data = df6, aes(x = x, y = y, xend = xend, yend = yend))
+
+
+
+
+```
+No, these vectors do not span R^2. Because they have the same slope, the 2 vectors do not span across all real numbers.
+
+##Part b
+
+```{r}
+df7 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 2,
+  yend = 2
+)
+
+df8 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 2,
+  yend = -1
+)
+
+ggplot() +
+  geom_segment(data = df7, aes(x = x, y = y, xend = xend, yend = yend)) +
+  geom_segment(data = df8, aes(x = x, y = y, xend = xend, yend = yend))
+
+```
+
+Yes, these vectors span across all real numbers. Since you can use these vectors with any scalar to make any combination of numbers, we can say that these vectors span across R^2
+
+## Part C
+```{r}
+df9 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 2,
+  yend = 2
+)
+
+df10 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 2,
+  yend = -1
+)
+
+df11 <- data.frame(
+  x = c(0,0),
+  y = c(0,0),
+  xend = 2,
+  yend = 8
+)
+
+ggplot() +
+  geom_segment(data = df9, aes(x = x, y = y, xend = xend, yend = yend)) +
+  geom_segment(data = df10, aes(x = x, y = y, xend = xend, yend = yend)) +
+  geom_segment(data = df11, aes(x = x, y = y, xend = xend, yend = yend))
+
+
+```
+Yes, these vectors span across all real numbers. Using a combination of even 2 of these vectors this statement would hold true.
+
+
+##Problem 3
+
+##Part a
+```{r}
+library(pracma)
+
+x <- seq(-10, 10)
+y1 <- (-4*x) -1
+y2 <- (-2*x) -2
+ggplot() + geom_line(aes(x = x, y = y1)) + geom_line(aes(x = x, y = y2))
+
+A1 <- matrix(c(4, -2, 1, -1, -1, 2), 2, 3)
+rref(A1)
+
+
+```
+Yes, this systems of equations has a solution. This solution is also unique at the point (0.5, -3).
+
+##Part b
+```{r}
+
+y3 <- (-1/4 * x) + 2
+ggplot() + 
+  geom_line(aes(x = x, y = y1)) + 
+  geom_line(aes(x = x, y = y2)) +
+  geom_line(aes(x = x, y = y3))
+
+A2 <- matrix(c(4, -2, 1, 1, -1, 4, -1, 2, 8), 3, 3)
+rref(A2)
+
+
+
+
+```
+No, this sytem of equations is not consistent. There is not one point in the graph that all of the lines intersect.
+
+##Part c
+```{r}
+y4 <- -3
+
+ggplot() + 
+  geom_line(aes(x = x, y = y1)) + 
+  geom_line(aes(x = x, y = y2)) +
+  geom_line(aes(x = x, y = y4))
+
+A3 <- matrix(c(4, -2, 0, 1, -1, -1, -1, 2, 3), 3, 3)
+rref(A3)
+
+```
+Yes, this system of equations is consistent as they all go through the point (0.5, -3).
+
+#Problem 4
+```{r}
+library(microbenchmark)
+
+n <- 400
+
+A <- matrix(rnorm(n^2), n, n)
+B <- matrix(rnorm(n^2), n, n)
+bm <- microbenchmark(A %*% B, unit = "s")
+
+autoplot(bm)
+mean(bm$time)
+
+```
+
+##Part a
+```{r}
+calc_time <- function(n) {
+  A <- matrix(rnorm(n^2), n, n)
+  B <- matrix(rnorm(n^2), n, n)
+  bm <- microbenchmark(A %*% B, unit = "s")
+
+  autoplot(bm)
+  mean = mean(bm$time)
+  return(mean)
+}
+
+calc_time(20)
+
+```
+
+##Part b
+```{r}
+runtimes <- list()
+count = 1
+
+vals <- c(4, 10, 20, 30, 50, 100, 200, 300, 400, 500)
+for (n in vals) {
+  calc_time(n)
+  runtimes[count] <- calc_time(n)
+  count = count + 1
+}
+
+runtimes
+```
+##Part c
+```{r}
+
+df <- data.frame(n = vals, times = unlist(runtimes))
+ggplot(df) + geom_point(aes(x = n, y = times))
+```
+This curve looks like it could be in the shape of x^2, but just on the positive quadrant of the graph.
+
+#Problem 5
+
+##Part a
+```{r}
+A <- matrix(c(5, -7, -5, 5, 2, -7, 9, 1, 7, 2, -3, -1, 9, 6, -5, -6, -9, 2, -8, -6, 2, 1, 8, 9, 7), 5, 5)
+b <- matrix(c(7, 0, -2, -3, 2), 5, 1)
+
+Ab <- A %*% b
+Ab
+
+rref(A)
+
+```
+There are 5 pivots in this matrix, however there is not a solution because the last row is in the form [0 0 0 0 | 1] which makes the entire matrix inconsistent.
+
+##Part b
+```{r}
+A1 <- matrix(c(1, 1, 1, 1, -7, 5, 1, -2, 4, -6, 6, 7, 7, 6, 3, -3, -3, -2, 4, -9, 6, 9, 3, 4, 2, -1, 8, -6, 3, -4, -5, 1, -4, 0, -9, 0, 6, 4, 9, -4, 2, 1, 4, -7, -5, -2, 4, -2, -4, -1, 3, 0, -6, 5, -6, -3, 7, -6, 7, 6, -8, 4, 0, 7), 8, 8)
+
+b1 <- matrix(c(-9, 6, 0, -8, 9, 8, 5, 6), 8, 1)
+
+Ab1 <- A1 %*% b1
+
+rref(A1)
+rref(Ab1)
+
+
+```
+This equation has 8 pivots, however this equation is also inconsistent since the last column is in the form [0 0 0 0 0 0 0 0 | 1], essentially saying 0 = 1 which is false.
+
+
+##Part c
+```{r}
+A2 <- matrix(c(5, -5, 4, 0, -1, -8, 1, 1, -9, 2, 8, -8, 7, 8, -9), 3, 5)
+b2 <- matrix(c(4, -1, -3), 3, 1)
+
+Ab2 <- cbind(A2, b2)
+
+rref(A2)
+rref(Ab2)
+
+```
+There are 3 pivots in this system of equations which one free variable being present. This variable is present in the 5th column.
+
+
+#Problem 6
+
+##Part a
+```{r}
+x <- matrix(c(3, -4, -6, 2, -5, 1),6, 1)
+y <- matrix(c(5, 3, 7), 3, 1)
+
+outcome <- x + y
+outcome
+error = TRUE
+```
+These 2 vectors have different dimension, x is a 6x1 matrix and y is a 3x1 matrix, therefore we are not able to add the two vectors.
+The error given by R reads as "Error in x + y : non-conformable arrays"
+
+
+
+
+##Part b
+```{r}
+x2 <- matrix(c(-6, 2, -5, 1), 4, 1)
+y2 <- matrix(c(-1, 5, 3, 7), 4, 1)
+
+outcome2 <- (5 * x2) - (3 * y2)
+outcome2
+```
+
+We start with the vectors:
+$$\mathbf{x} = \begin{pmatrix}-6 \\ 2 \\ -5 \\ 1\end{pmatrix}\mathbf{y} = \begin{pmatrix}-1 \\ 5 \\ 3 \\ 7\end{pmatrix}$$
+Given the scalars, the two vectors become:
+$$\mathbf{x} = \begin{pmatrix}-30 \\ 10 \\ -25 \\ 5\end{pmatrix} \mathbf{y} = \begin{pmatrix}-3 \\ 15 \\ 9 \\ 21\end{pmatrix}$$
+When we subtract the 2 vectors after multiplying them by their scalars, we get:
+$$\mathbf{z} = \begin{pmatrix}-27 \\ -5 \\ -34 \\ -16\end{pmatrix}$$
+
+
+##Part c
+```{r}
+x3 <- matrix(c(0, -1, 1, 0), 2, 2)
+y3 <- matrix(c(-3, 1), 2, 1)
+
+outcome3 <- x3 + (3 * x)
+outcome3
+error = TRUE
+```
+
+We are not able to add matrix A and the vector x with its scalar because the two arrays have different dimensions.
+The error given by R reads as "Error in x3 + (3 * x) : non-conformable arrays.
+
+##Part d
+```{r}
+A <- matrix(c(0, -1, 1, 0), 2, 2)
+outcome4 <- A + 5
+outcome4
+```
+
+Before the transformation we are given the 2x2 matrix:
+$$\mathbf{A} = \begin{pmatrix}0 & 1 \\ -1 & 0\end{pmatrix}$$
+After adding 5 to the matrix we get this:
+$$\mathbf{A} = \begin{pmatrix}5 & 6 \\ 4 & 5\end{pmatrix}$$
+
+##Part e
+```{r}
+A2 <- matrix(c(0, -1, 1, 0), 2, 2)
+x4 <- matrix(c(5, 3, 7), 3, 1)
+
+outcome5 <- A2 %*% x4
+error = TRUE
+```
+Vector A has dimension 2x2 and the vector x has dimensions 3x3. These 2 dimensions do not match when trying matrix multiplication.
+The error given by R reads as "Error in A2 %*% x4 : non-conformable arguments"
+
+##Part f
+```{r}
+A3 <- matrix(c(0, -1, 4, 1, 0, 0, 3, 0 ,1), 3, 3)
+x5 <- matrix(c(5, 3, 7), 3, 1)
+
+outcome6 <- A3 %*% x5
+outcome6
+```
+Since matrix A has dimensions 3x3 and the vector x has dimensions 3x1, therefore these two arrays are able to be multiplied. We started wtih arrays:
+$$\mathbf{A} = \begin{pmatrix}0 & 1 & 3 \\ -1 & 0 & 0 \\ 4 & 0 & 1\\ \end{pmatrix}\mathbf{x} = \begin{pmatrix}5 \\ 3 \\ 7\end{pmatrix}$$
+After multiplying the two arrays we are given the product:
+$$\mathbf{Ax} = \begin{pmatrix}24 \\ -5 \\ 27\end{pmatrix}$$
+
+
+##Part g
+```{r}
+A4 <- matrix(c(0, -1, 1, 0), 2, 2)
+B <- matrix(c(5, 2, 4, 3, 7, 2), 3, 2)
+
+outcome6 <- A4 %*% B
+error = TRUE
+```
+Given that matrix A has dimension 2x2 and matrix B has dimension 3x2, we are not able to perform matrix multiplaction on the two matrices without transposing matrix B.
+The error given by R reads as "Error in A4 %*% B : non-conformable arguments"
+
+##Part h
+```{r}
+A5 <- matrix(c(-3, 3, 4, 6, -1, 6, 4, 0, -1), 3, 3)
+B2 <- matrix(c(5, 2, 4, 3, 7, 2), 3, 2)
+
+outcome7 <- A5 %*% B2
+outcome7
+```
+Since matrix A has dimension 3x3 and matrix B have dimension 3x3, therefore we are able to perform matrix multiplication on the two matrices. We started with these two arrays:
+$$\mathbf{A} = \begin{pmatrix}-3 & 6 & 4 \\ 3 & -1 & 0 \\ 4 & 6 & -1\end{pmatrix}\mathbf{B} = \begin{pmatrix}5 & 3 \\ 2 & 7 \\ 4 & 2\end{pmatrix}$$
+After performing matrix multiplication, we are left with the product:
+$$\mathbf{AB} = \begin{pmatrix}13 & 41 \\ 13 & 2 \\ 28 & 52\end{pmatrix}$$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

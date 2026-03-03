@@ -1,0 +1,254 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+#Jack Young Lab 04
+
+```{r}
+library(tibble)
+library(ggplot2)
+library(tidyverse)
+knitr::opts_chunk$set(error = TRUE)
+```
+#Problem 1
+
+##Part a
+```{r}
+A <- matrix(c(5, 3, -1, 1, -1, 3, -2, 4, -10), 3, 3)
+A
+rref(A)
+
+```
+This matrix has 2 linearly independent columns. The third column has 2 different values that are non-zero
+
+##Part b
+```{r}
+A2 <- matrix(c(7, -2, -3, 4, 3, 1), 3, 2)
+A2
+rref(A2)
+```
+This matrix has 2 linearly independent columns.
+
+##Part c
+```{r}
+A3 <- matrix(c(7, -2, 4, 3), 2, 2)
+A3
+rref(A3)
+```
+This matrix has 2 linearly independent columns
+
+##Part d
+```{r}
+A4 <- matrix(c(3, -3, 2, -8, -4, 2, -3, 2, 1, 4, 7, -3, 8, -1, 4, 5), 4, 4)
+A4
+rref(A4)
+```
+This matrix has 4 linearly independent columns, even though the matrix is not consistent.
+
+##Part e
+```{r}
+A5 <- matrix(c(3, -2, 2, -8, -4, 2, -3, 2, 1, 4, 7, -3, 8, -1, 4, 5), 4, 4)
+A5
+rref(A5)
+```
+This matrix also has 4 linearly indepent columns, although it is not consistent.
+
+##Part f
+```{r}
+A6 <- matrix(c(4, 1, 4, 2, -2, 7), 3, 2)
+A6
+rref(A6)
+```
+This matrix has 2 linearly independent columns
+
+
+#Problem 2
+```{r}
+transformation_matrix <- tribble(
+  ~ x, ~ y,
+  0.5, 0,
+  0, 1) %>%
+  as.matrix()
+
+
+plot_transformation(transformation_matrix) +
+  facet_wrap(~ time,
+    labeller = labeller(time = c(
+    "1" = "Unit Square",
+    "2" = "Describe the Transformation Here")))
+```
+##Part a
+```{r}
+transformation_matrix_2 <- tribble(
+  ~ x, ~ y,
+  2, 1,
+  0, 1) %>%
+  as.matrix()
+
+
+plot_transformation(transformation_matrix_2) +
+  facet_wrap(~ time,
+    labeller = labeller(time = c(
+    "1" = "Unit Square",
+    "2" = "Transformation 1")))
+```
+During these descriptions I will be referring to the unit square matrix that is denoted by $$\begin{pmatrix}1 & 0 \\ 0 & 1\end{pmatrix}$$
+
+This transformation causes the plot of the matrix to:
+1) The x-basis line (red) is denoted by $\begin{pmatrix}2 \\ 0\end{pmatrix}$
+which means the x-value is twice as much as the unit square graph, making the red line twice as long with no vertical change.
+2) The y-basis line (blue) is denoted as $\begin{pmatrix}1 \\ 1\end{pmatrix}$ which means the x-value is increase by one and the y value stays the same, causing a slight slant up and to the right.
+These transformations cause the graph to turn into a parallelogram with a dimension of span of 2 considering we are in the $R^2$, or a 2 dimensional region.
+
+
+##Part b
+```{r}
+transformation_matrix_3 <- tribble(
+  ~ x, ~ y,
+  0, -2,
+  0, 1) %>%
+  as.matrix()
+
+plot_transformation(transformation_matrix_3) +
+  facet_wrap(~ time,
+    labeller = labeller(time = c(
+    "1" = "Unit Square",
+    "2" = "Transformation 2")))
+
+```
+
+This transformation causes the plot of the matrix to:
+1) The x-basis line (red) turns into a singular point. This is because it takes the original line that goes through (1, 0) and narrows it down to point (0,0).
+
+2) The y-basis line (blue) takes the original line that goes through (0, 1) and causes it to go through the point (-2, 1). This causes the line to have a slant with a negative slope considering we extended the x-value to -2.
+
+These transformations cause the graph to turn into a line, which means it has a dimension of span of 1 because the line is confined to its one dimensional area.
+
+
+##Part c
+```{r}
+transformation_matrix_4 <- tribble(
+  ~ x, ~ y,
+  0, 1,
+  -2, 0) %>%
+  as.matrix()
+
+
+plot_transformation(transformation_matrix_4) +
+  facet_wrap(~ time,
+    labeller = labeller(time = c(
+    "1" = "Unit Square",
+    "2" = "Transformation 3")))
+
+```
+This transformation causes the plot of this matrix to:
+1) The original x-basis (red) in the unit square vector $\begin{pmatrix}1 \\ 0\end{pmatrix}$ no longer has an x-value, meaning it only has a y-coordinate now meaning it goes straight up or down from the origin if it has a y-value. In this case we are given -2 as the y-value meaning the new red line goes straight down 2 points.
+
+2) The original y-basis (blue) in the unit square vector $\begin{pmatrix}0 \\ 1\end{pmatrix}$ no longer has a y-value, meaning it only has an x-value meaning it goes directly to the left or to the right of the origin if it has an x-value. In this case we are given 1 as the x-value meaning the new blue line goes to the right 1 point.
+
+These transformations can be seen in two different ways. You could look at it from the perspective that the original unit square matrix was rotated 90 degrees and the x-basis was extended to 2 units. You could also look at it from the perspective that the first column in the y-basis and the second column is the x-basis, effectively saying the same thing. The dimensions of span for this matrix is 2 because it can be observed that the graph is present on a 2 dimensional plane.
+
+
+
+##Part d
+```{r}
+transformation_matrix_5 <- tribble(
+  ~ x, ~ y,
+  1, 1,
+  1, 1) %>%
+  as.matrix()
+
+
+plot_transformation(transformation_matrix_5) +
+  facet_wrap(~ time,
+    labeller = labeller(time = c(
+    "1" = "Unit Square",
+    "2" = "Transformation 4")))
+
+```
+This transformation causes the plot of this matrix to become a single line that goes through the point (1,1). Since both columns of the matrix contain the same x and y values they are both on the same line. This causes there to only be one line present when the graph is transformed meaning it is on a one dimensional plane, meaning the dimension of span is just 1.
+
+
+
+#Problem 3
+
+##Part a
+```{r}
+B <- matrix(c(0, -1, 1, 0), 2, 2)
+x <- matrix(c(5, 3, 7), 3, 1)
+solution <- B %*% x
+solution
+```
+
+Considering A is a 2x2 matrix and x is a 3x1 matrix, the two arrays cannot be multiplied by each other. The error message given by R is "Error in B %*% x : non-conformable arguments"
+
+
+##Part b
+```{r}
+A7 <- matrix(c(0, -1, 1, 0), 2, 2)
+B2 <- matrix(c(5, 2, 3, 4, 7, 2), 2, 3)
+solution2 <- A7 %*% B2
+solution2
+
+```
+
+Since matrix A is a 2x2 matrix and matrix B is a 2x3 matrix they are able to be multiplied by each other with a 2x3 matrix as the solution. The solution to these matrices is:
+$$\begin{pmatrix}2 & 4 & 2 \\ -5 & -3 & -7\end{pmatrix}$$
+
+##Part c
+Given the original matrix A:
+$$\begin{pmatrix}0 & 1 \\ -1 & 0\end{pmatrix}$$
+We can transpose this matrix by switching the columns and the rows, which gives us to solution:
+$$\begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}$$
+
+##Part d
+```{r}
+A8 <- matrix(c(0, -1, 3, 1, 0, 4), 3, 2)
+solution3 <- A8 %*% A8
+solution3
+```
+
+Since matrix A has the dimensions 3x2, when we try to square them we are trying to multiply a 3x2 matrix by a 3x2 matrix which are not conformable. The error message given by R reads "Error in A8 %*% A8 : non-conformable arguments"
+
+
+##Part e
+```{r}
+A9 <- matrix(c(2, -1, 1, 0), 2, 2)
+solution4 <- A9 %*% A9
+solution4
+```
+
+Since matrix A is a square we are able to multiply it by itself considering we are multiplying a 2x2 matrix by a 2x2 matrix which are conformable. The solution to this matrix is:
+$$\begin{pmatrix}3 & 2 \\ -2 & -1\end{pmatrix}$$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

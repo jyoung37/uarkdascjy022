@@ -1,0 +1,24 @@
+```{r}
+library(tidyverse)
+library(ggplot2)
+library(readr)
+library(readxl)
+```
+
+
+```{r}
+data <- read_csv("GDL-Subnational-HDI-data.csv")
+
+```
+
+
+
+
+
+
+
+
+
+
+
+

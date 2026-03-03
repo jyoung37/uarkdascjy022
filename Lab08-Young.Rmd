@@ -1,0 +1,138 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+#Lab 8 - Jack Young
+
+```{r}
+library(dasc2594)
+library(tidyverse)
+library(splines)
+options(rgl.useNULL = TRUE)
+library(matlib)
+set.seed(2025)
+```
+
+#Problem 1
+```{r}
+n <- 10
+b <- rnorm(n)
+A <- matrix(rnorm(n^2), n, n)
+
+A <- t(A) %*% (A / 2)
+
+while(any(eigen(A)$values <= 1e-6)) {
+  A <- matrix(rnorm(n^2), n, n)
+  A <- t(A) %*% (A / 2)
+}
+
+'solve() function'
+solve(A, b)
+
+
+'qr.solve() function'
+qr.solve(A, b)
+
+'LU function'
+LU_A <- LU(A)
+solve(LU_A$U, solve(LU_A$L, b))
+
+'backsolve() and forwardsolve()'
+backsolve(LU_A$U, forwardsolve(LU_A$L, b))
+```
+
+##b)
+```{r}
+
+compute_time <- function(n) {
+  library(microbenchmark)
+  library(dplyr)
+
+  # ---- Generate matrix A and vector b ----
+  b <- rnorm(n)
+  A <- matrix(rnorm(n^2), n, n)
+  A <- t(A) %*% A / 2   # make symmetric
+
+  # ---- Make sure A is invertible and well-conditioned ----
+  while (any(eigen(A)$values <= 1e-6)) {
+    A <- matrix(rnorm(n^2), n, n)
+    A <- t(A) %*% A / 2
+  }
+
+  # ---- Cholesky solver ----
+  solve_with_cholesky <- function(A, b) {
+    A_chol <- chol(A)
+    backsolve(A_chol, forwardsolve(t(A_chol), b))
+  }
+
+  # ---- Benchmark the 3 solvers ----
+  bm <- microbenchmark(
+    solve(A, b),
+    qr.solve(A, b),
+    solve_with_cholesky(A, b)
+  )
+
+  # ---- Return summarized timing table ----
+  bm %>%
+    group_by(expr) %>%
+    summarize(mean_time = mean(time)) %>%
+    mutate(n = n)
+}
+
+compute_time(10)
+compute_time(50)
+
+```
+
+##c)
+
+```{r}
+library(ggplot2)
+
+vals <- c(5, 10, 50, 100, 250, 500)
+
+results <- data.frame()
+
+for (n in vals) {
+  res <- compute_time(n)
+  results <- rbind(results, res)
+}
+```
+
+```{r}
+results
+
+ggplot(results, aes(x = n, y = mean_time, color = expr)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    x = "Matrix Size",
+    y = "Mean Computation Time",
+    color = "Method"
+  )
+
+```
+
+I would use either the solve_with_cholesky method or I would use the straight up solve() method. These two methods seem to keep a relatively small computation time compared to the qr.solve() method as the datasets get larger. The qr.solve() methods seems to be exponentially slower than the other 2 methods.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

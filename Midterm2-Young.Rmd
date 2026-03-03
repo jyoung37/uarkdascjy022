@@ -1,0 +1,71 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+#Takehome Midterm 2 - Jack Young
+
+```{r}
+library(readr)
+knitr:: opts_chunk$set(error = TRUE)
+dat <- read_csv(here::here("data", "heart_data.csv"))
+heart_disease <- dat$heart_disease
+biking <- dat$biking
+smoking <- dat$smoking
+X <- model.matrix(heart_disease ~ biking + smoking, data = dat)
+
+head(X)
+```
+##Part a)
+There are 3 columns in X and I used 2 independent variables to create X, the biking and smoking columns. I consider the heart_disease variable a dependent variable dependent on the other 2 columns. These numbers are different because a person can have a variance between their amount of biking and their amount of smoking, causing a change in the heart_disease variable.
+
+##Part b)
+```{r}
+library(pracma)
+
+X2 <- t(X)
+X3 <- X2 %*% X
+dimension <- dim(X3)
+dimension
+X_rank <- Rank(X3)
+X_rank
+```
+
+The dimensions of this matrix is 3x3. This is because we multiplied a 3x498 matrix by a 498x3 matrix which by definition outputs a 3x3 matrix. There are 3 pivot columns in $$X'X$$ because it has a rank of 3. Since the rank of the transposed matrix is the same as the number of rows and the number of columns, the matrix is one-to-one and onto. This tells us that the transposed matrix is invertible.
+
+##Part c)
+```{r}
+inverse <- solve(X3)
+Xy <- (X2 %*% dat$heart_disease)
+outcome <- inverse %*% Xy
+outcome
+```
+The estimates for the linear regression parameters are as follows:
+Intercept: 14.9846580
+Biking: -0.2001331
+Smoking: 0.1783339
+
+##Part d)
+```{r}
+outcome2 <- lm(heart_disease ~ biking + smoking, data = dat)
+outcome2
+
+```
+The estimates in part c are the exact same as the regression parameters in part c. 
+
+
+##Part e)
+
+For the $n$-vector $\mathbf{y}$ and the $n$ by 3 matrix of covariates $\mathbf{X}$, the linear regression line is
+
+$$\mathbf{y} = \mathbf{X}\mathbf{\beta} + \mathbf{\epsilon}$$
+Where $\mathbf{\beta}$ is a vector of length 3 representing the parameter estimates and $\mathbf{\epsilon}$ is an independent Gaussian residual process with mean 0 and covariance $\mathbf{\sigma}^2I$.
+
+
+
+
+
+
+
+
+

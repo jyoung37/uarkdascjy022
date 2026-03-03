@@ -1,0 +1,17 @@
+```{r}
+library(ggplot2)
+library(tidyverse)
+library(readr)
+library(readxl)
+```
+
+
+```{r}
+data <- read_xlsx('HDI_Dataset.xlsx')
+data
+
+ggplot(data = data, aes(x = hdi_rank, y = life_birth)) + geom_line()
+
+
+
+```
